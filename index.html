@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still Riding</title>
+<meta name="description" content="Edmonton counts every bike, every 15 minutes. Drag the temperature and watch the city empty out — and see which routes keep their riders.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313233a'/><circle cx='9' cy='21' r='5' fill='none' stroke='%239fc4e4' stroke-width='2'/><circle cx='23' cy='21' r='5' fill='none' stroke='%239fc4e4' stroke-width='2'/><path d='M9 21l5-9h6l-7 9h10' fill='none' stroke='%23e8863c' stroke-width='2' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Still Riding</h1>
+  <p>Edmonton counts every bike, every 15 minutes. Drag the temperature and watch the city empty out.</p>
+</header>
+
+<main>
+  <section class="dial" aria-labelledby="dialT">
+    <h2 id="dialT" class="sr">The temperature</h2>
+    <div class="readout">
+      <p class="temp"><span id="tempOut">+20</span><em>&deg;C</em></p><p class="tempNote" id="tempNote">to +25</p>
+      <p class="total"><b id="totalOut">0</b> bikes <span id="shareOut"></span></p>
+    </div>
+    <label class="slide">
+      <span class="sr">Temperature</span>
+      <input type="range" id="temp" min="-35" max="25" step="5" value="20"
+             aria-describedby="sliderHelp">
+    </label>
+    <ul class="ticks" id="ticks" aria-hidden="true"></ul>
+    <p class="how" id="sliderHelp">What the counters see on a typical day at that temperature, across the <b id="panelN">47</b> counters that have been running through both warm days and deep cold.</p>
+  </section>
+
+  <div class="grid">
+    <section class="map" aria-labelledby="mapT">
+      <div class="top"><h2 id="mapT">Where they are</h2>
+        <p class="legend"><i class="dotA"></i> keeps its riders <i class="dotB"></i> empties out</p></div>
+      <div class="plot"><svg id="map" viewBox="0 0 560 520" role="img" aria-labelledby="mapDesc"></svg>
+        <p id="mapDesc" class="sr">Each circle is a counter, placed where it stands in the city. The bigger the circle, the more bikes it sees at the chosen temperature.</p></div>
+      <p class="how">Each circle is a counter. Size is the bikes it sees on a typical day at the chosen temperature; colour is how much of its summer traffic it keeps in deep cold. The tight cluster is downtown and the university.</p>
+    </section>
+
+    <section class="chart" aria-labelledby="chartT">
+      <div class="top"><h2 id="chartT">The whole curve</h2><p class="how" style="margin:0">&deg;C, in bands of five</p></div>
+      <div id="bars" class="bars"></div>
+      <p class="how">Most of the fall happens above freezing. The steepest stretch is +10 down to 0, which costs about two riders in three.</p>
+    </section>
+  </div>
+
+  <section class="routes" aria-labelledby="routesT">
+    <div class="top"><h2 id="routesT">Which routes keep their riders</h2>
+      <p class="how">Warm day is +15&thinsp;&deg;C or above, cold day is &minus;10&thinsp;&deg;C or below. Typical day at each.</p></div>
+    <table id="routes">
+      <thead><tr><th scope="col">Counter</th><th scope="col">Warm day</th><th scope="col">Cold day</th><th scope="col">Still riding</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="notes" aria-labelledby="notesT">
+    <h2 id="notesT">What the numbers say</h2>
+    <div class="cols">
+      <div>
+        <h3>The cliff is above freezing</h3>
+        <p id="findCliff"></p>
+      </div>
+      <div>
+        <h3>Rain costs more than cold does</h3>
+        <p id="findRain"></p>
+      </div>
+      <div>
+        <h3>Winter riding is commuting</h3>
+        <p id="findSplit"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="careT">
+    <h2 id="careT">How it was counted</h2>
+    <div class="cols">
+      <div>
+        <h3>A counter that is off is not a street with nobody on it</h3>
+        <p>Counters break and sit dark for weeks, and they do it more in winter. Counting those days as zero would invent a cold-weather drop exactly where the question is. <b id="droppedN">0</b> part-days were thrown out, and a day the counter ran and saw nobody was kept, because that one is real.</p>
+      </div>
+      <div>
+        <h3>The same counters all the way along</h3>
+        <p>The city adds counters most years, so adding up whatever was running each day would mix more counters in with more riders. Every total here uses one fixed set: the <b id="panelN2">47</b> counters with enough warm and cold days to be scored at both ends.</p>
+      </div>
+      <div>
+        <h3>What this cannot tell you</h3>
+        <p>Cold and route type go together here, but this can&rsquo;t show one causes the other. The counters that hold up are downtown and around the university, which is also where people ride to get somewhere. The weather is one station, <span id="stationN">Edmonton Blatchford</span>, so a shower that missed half the city still counts as rain.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Counts from the City of Edmonton&rsquo;s <a href="https://data.edmonton.ca/Transportation/Bike-and-Pedestrian-Counts-Eco-Counter-/tq23-qn4m">Bike and Pedestrian Counts</a> and weather from its <a href="https://data.edmonton.ca/Environmental-Services/Weather-Data-Daily-Environment-Canada/s4ws-tdws">Environment Canada daily record</a>, both open data. <span id="span"></span> <a href="https://github.com/duariy/still-riding">Code</a></p>
+</footer>
+
+<script src="data/rides.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

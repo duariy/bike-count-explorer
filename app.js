@@ -1,4 +1,4 @@
-/* Still Riding — the page. All the sums were done in Python at build time and
+/* Bike count explorer: the page. All the sums were done in Python at build time and
    live in data/rides.js, so this only has to draw them and follow the slider. */
 (function () {
   'use strict';
@@ -141,26 +141,27 @@
   var warm = D.curve[20] !== undefined ? D.curve[20] : D.curve[HIGH];
   var zero = D.curve[0], ten = D.curve[-10], deep = D.curve[LOW];
   $('findCliff').textContent = 'A typical +20 day brings ' + fmt(warm) + ' bikes past these counters. ' +
-    'By freezing it is ' + fmt(zero) + ': ' + Math.round((1 - zero / warm) * 100) + '% of the riders have already gone, ' +
-    'and most of that happens in the ten degrees between +10 and 0. ' +
-    'Everything below \u221210, the whole way down to ' + sign(LOW) + ', is the last ' +
-    Math.round(ten / warm * 100) + '% of a warm day. The cold keeps biting down there \u2014 ' +
-    sign(-30) + ' is about half of ' + sign(-20) + ' \u2014 but by then there are few enough people left that the bars barely move.';
+    'By freezing it is ' + fmt(zero) + ' so ' + Math.round((1 - zero / warm) * 100) + '% of the riders have already gone. ' +
+    'Most of that happens in the ten degrees between +10 and 0. ' +
+    'Everything below \u221210 the whole way down to ' + sign(LOW) + ' is the last ' +
+    Math.round(ten / warm * 100) + '% of a warm day. The cold keeps biting down there and ' +
+    sign(-30) + ' is about half of ' + sign(-20) + '. By then there are few enough people left that the bars barely move.';
 
   if (D.rain) {
     $('findRain').textContent = 'On a warm dry day a counter sees about ' + fmt(D.rain.dry) +
-      ' bikes. In real rain, ' + fmt(D.rain.wet) + ': a drop of ' +
-      Math.round((1 - D.rain.wet / D.rain.dry) * 100) + '%, which is more than the whole way from +20 to +10. ' +
-      'Measured on days of +10 or warmer, so the cold is not doing the work.';
+      ' bikes. In real rain it sees ' + fmt(D.rain.wet) + '. That is a drop of ' +
+      Math.round((1 - D.rain.wet / D.rain.dry) * 100) + '% and it is more than the whole way from +20 to +10. ' +
+      'This only uses days of +10 or warmer so the cold is not doing the work.';
   }
 
   var top3 = ranked.slice(0, 3), bot = ranked.slice(-6);
   var avgTop = top3.reduce(function (s, c) { return s + c.kept; }, 0) / top3.length;
   var avgBot = bot.reduce(function (s, c) { return s + c.kept; }, 0) / bot.length;
   $('findSplit').textContent = 'The counters that hold up best keep ' + Math.round(avgTop * 100) +
-    '% of their warm-day riders in deep cold. The quietest six keep ' + Math.round(avgBot * 100) +
-    '%. The ones that hold up are downtown streets and the roads around the university; the ones that empty out are river valley trails, ' +
-    'including the busiest summer path of the lot. People ride to work in the cold. They do not ride for fun in it.';
+    '% of their warm day riders in deep cold. The quietest six keep ' + Math.round(avgBot * 100) +
+    '%. The ones that hold up are downtown streets and the roads around the university. ' +
+    'The ones that empty out are river valley trails and that includes the busiest summer path of the lot. ' +
+    'People ride to work in the cold. They do not ride for fun in it.';
 
   $('panelN').textContent = D.panel.length;
   $('panelN2').textContent = D.panel.length;

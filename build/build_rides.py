@@ -22,7 +22,7 @@ import analysis as a  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 API = 'https://data.edmonton.ca/resource/'
-AGENT = 'still-riding-build (+https://github.com/duariy/still-riding)'
+AGENT = 'bike-count-explorer-build (+https://github.com/duariy/bike-count-explorer)'
 STATION = 'EDMONTON BLATCHFORD'   # the city centre station, running every day since 2000
 
 COUNTS = """SELECT date_trunc_ymd(log_timestamp) AS d, counter_location_description AS loc,

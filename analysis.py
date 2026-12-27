@@ -1,4 +1,4 @@
-"""The sums behind Still Riding.
+"""The sums behind the bike count explorer.
 
 Everything here is a plain function over plain lists, so build_rides.py can stay
 about fetching and test_analysis.py can check the numbers without the network.
